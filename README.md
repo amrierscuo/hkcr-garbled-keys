@@ -20,6 +20,31 @@ Garbled keys whose `(Default)` value is `<ext>_auto_file` (for example `xml_auto
 
 The script checks this automatically: for every unreadable key it looks for extension keys in `HKCU\Software\Classes` written within 5 ms.
 
+## Classified keys
+
+The 11 garbled keys analyzed so far, all in `HKCU\Software\Classes`. Each one has only a `(Default)` value and no subkeys. Non-printable characters are shown as `\uXXXX`.
+
+| # | Name as shown | Bytes (UTF-16LE hex) | `(Default)` | Written together with | Handler | Category |
+| ---: | --- | --- | --- | --- | --- | :---: |
+| 1 | `즅ƒ` | `85C99201` | `xml_auto_file` | `.xml` | Notepad++ | B |
+| 2 | `È즅ƒ` | `C80085C99201` | `xml_auto_file` | `.xml` | Notepad++ | B |
+| 3 | `雐즅ƒ` | `D09685C99201` | `xml_auto_file` | `.xml` | Notepad++ | B |
+| 4 | `佐삮ƒ` | `504FAEC09201` | `xml_auto_file` | `.xml` | Notepad++ | B |
+| 5 | `䂀袐즅ƒ` | `8040908885C99201` | `xml_auto_file` | `.xml` | Notepad++ | B |
+| 6 | `㬽싀\u0E00耀䦐뱣ƒ` | `3D3BC0C2000E0080904963BC9201` | `xml_auto_file` | `.xml` | Notepad++ | B |
+| 7 | `㬳싂ༀ退ď䂀` | `333BC2C2000F00900F018040` | `xml_auto_file` | `.xml` | Notepad++ | B |
+| 8 | `ꏧ嗽搀蠀\u000A` | `E7A3FD55006400880A00` | `md_auto_file` | `.md` | Notepad++ | B |
+| 9 | `ꏸ嗼攀蠀╰\uEC39ʏ` | `F8A3FC5500650088702539EC8F02` | `md_auto_file` | `.md` | Notepad++ | B |
+| 10 | `ꏹ嗻昀耀E` | `F9A3FB55006600804500` | `md_auto_file` | `.md` | Notepad++ | B |
+| 11 | `앩Ǧ` | `69C5E601` | `dat_auto_file` | `.dat` | NBT Studio | B |
+
+Two more keys appear after `zune` but are not garbage:
+
+| Name | Decoded | Origin | Category |
+| --- | --- | --- | :---: |
+| `楖敤䱯乁嘮䍌汐杵湩.2` | `VideoLAN.VLCPlugin.2` | VLC ActiveX plugin, CLSID `{9BE31822-FDAD-461B-AD51-BE1D1C159921}`, `axvlc.dll` | A |
+| `{2C256447-3F0D-4CBB-9D12-575BB20CDA0A}` | valid GUID | Windows Error Reporting, `FaultrepElevatedDataCollection` | A |
+
 ## Usage
 
 It requires Python 3.9+ on Windows, standard library only.

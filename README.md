@@ -22,7 +22,7 @@ The script checks this automatically: for every unreadable key it looks for exte
 
 ## Usage
 
-Requires Python 3.9+ on Windows, standard library only.
+It requires Python 3.9+ on Windows, standard library only.
 
 ```powershell
 python tools/analyze_hkcr.py

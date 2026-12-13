@@ -1,0 +1,51 @@
+# HKCR garbled keys
+
+A catalog of strange key names found in `HKEY_CLASSES_ROOT` on Windows (CJK-looking text, symbols, control characters), with a **read-only** Python script that classifies them and, where possible, finds the program that created them.
+
+These keys usually sort at the end of `HKEY_CLASSES_ROOT`, after `zune`, because their names start with code points above ASCII.
+
+## Categories
+
+| Category | Meaning | Example |
+| --- | --- | --- |
+| A | The name decodes to readable text (reversible mojibake), or is a valid name | `楖敤䱯乁嘮䍌汐杵湩.2` = `VideoLAN.VLCPlugin.2` |
+| B | The name cannot be decoded, but the origin is certain from the key's contents, CLSID or timestamps | garbled keys pointing to `xml_auto_file` |
+| C | No readable name and no resolvable content: memory garbage | none found so far |
+
+See [catalog/known_keys.json](catalog/known_keys.json) for the verified patterns and their sources.
+
+## Main finding: "Open with" leaves garbage extension keys
+
+Garbled keys whose `(Default)` value is `<ext>_auto_file` (for example `xml_auto_file`) have the **same last-write time, to the microsecond,** as the legitimate `.xml` key and its `xml_auto_file` ProgID. They were written in the same *Open with → Always use this app* operation, with uninitialized memory used as the extension name. The name cannot be recovered, but the program is known from `<ext>_auto_file\shell\open\command`.
+
+The script checks this automatically: for every unreadable key it looks for extension keys in `HKCU\Software\Classes` written within 5 ms.
+
+## Usage
+
+Requires Python 3.9+ on Windows, standard library only.
+
+```powershell
+python tools/analyze_hkcr.py
+```
+
+It prints a summary table and writes `hkcr_report.json` in the current folder. In the report the profile path becomes `%USERPROFILE%` and the user name becomes `<user>`. Review the report before sharing it anyway.
+
+The script only opens keys with `KEY_READ`. It never writes or deletes anything in the registry.
+
+## Removing keys
+
+Not done by the script. If you decide to remove a category B key, export it first:
+
+```powershell
+reg export "HKCU\Software\Classes\<key name>" backup.reg
+```
+
+Keys under `HKLM` (such as the VLC ones) belong to installed software; leave them unless you uninstall that software.
+
+## Contributing
+
+New patterns are welcome. Add an entry to `catalog/known_keys.json` with the hex bytes of the name (`hex_utf16le`), the `(Default)` value, the program and the evidence. Do not include user names, paths from your profile, machine names or timestamps.
+
+## License
+
+MIT

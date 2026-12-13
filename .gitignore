@@ -1,0 +1,4 @@
+# Local reports and registry exports may contain personal paths
+hkcr_report.json
+*.reg
+__pycache__/

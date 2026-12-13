@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "description": "Garbled or unusual key names seen under HKEY_CLASSES_ROOT, with their verified origin. Only key names, hex bytes and program names are recorded; no user paths, user names or machine data.",
+  "patterns": [
+    {
+      "id": "vlc-activex-progid",
+      "category": "A",
+      "example_names": ["楖敤䱯乁嘮䍌汐杵湩.1", "楖敤䱯乁嘮䍌汐杵湩.2"],
+      "hex_utf16le": "566964656F4C414E2E564C43506C7567696E2E003200",
+      "decoded": "VideoLAN.VLCPlugin.2",
+      "default_value_decoded": "VLC ActiveX Plugin and IE Web Plugin v2",
+      "clsid": "{9BE31822-FDAD-461B-AD51-BE1D1C159921}",
+      "server": "%ProgramFiles%\\VideoLAN\\VLC\\axvlc.dll",
+      "hive": "HKLM\\SOFTWARE\\Classes",
+      "cause": "The VLC installer writes an ANSI string where UTF-16 is expected, so pairs of ASCII bytes appear as CJK characters.",
+      "reversible": true,
+      "harmful": false,
+      "sources": [
+        "https://forum.videolan.org/viewtopic.php?p=363788",
+        "https://learn.microsoft.com/en-us/answers/questions/2529283/unknown-registry-keys"
+      ]
+    },
+    {
+      "id": "openwith-auto-file-uninitialized",
+      "category": "B",
+      "example_hex_utf16le": [
+        "85C99201", "C80085C99201", "D09685C99201", "504FAEC09201", "8040908885C99201",
+        "3D3BC0C2000E0080904963BC9201", "333BC2C2000F00900F018040",
+        "E7A3FD55006400880A00", "F8A3FC5500650088702539EC8F02", "F9A3FB55006600804500",
+        "69C5E601"
+      ],
+      "default_values_seen": ["xml_auto_file", "md_auto_file", "dat_auto_file"],
+      "handlers_seen": ["Notepad++ (notepad++.exe)", "NBT Studio (NbtStudio.exe)"],
+      "hive": "HKCU\\Software\\Classes",
+      "evidence": "Each garbled key has the same last-write time, to the microsecond, as the legitimate extension key (.xml, .md, .dat) and its <ext>_auto_file ProgID. They were created in the same 'Open with > Always use this app' operation, with uninitialized memory used as the extension name. Repeated fragments such as 0x0192C985 look like heap address bytes.",
+      "subkeys": "none; only the (Default) value",
+      "reversible": false,
+      "attributable": true,
+      "harmful": false,
+      "safe_to_remove": "Usually yes, after exporting the key; they only exist in the current user's profile.",
+      "sources": [
+        "https://www.tenforums.com/general-support/174280-well-does-anyone-know-what-stuff-relates.html",
+        "https://forums.malwarebytes.com/topic/284932-unexpected-korean-characters-in-hkcr-section-of-registry/",
+        "https://www.elevenforum.com/t/chinese-in-my-registry-windows-11-22h2.13872/"
+      ]
+    },
+    {
+      "id": "faultrep-elevated-data-collection",
+      "category": "A",
+      "example_names": ["{2C256447-3F0D-4CBB-9D12-575BB20CDA0A}"],
+      "decoded": "Valid GUID key name, not corrupted",
+      "progid": "FaultrepElevatedDataCollection",
+      "hive": "HKLM\\SOFTWARE\\Classes",
+      "cause": "Windows Error Reporting component. It sorts after 'zune' only because '{' follows 'z' in ASCII.",
+      "harmful": false,
+      "safe_to_remove": "No; part of Windows."
+    }
+  ]
+}

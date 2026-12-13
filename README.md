@@ -4,6 +4,12 @@ A catalog of strange key names found in `HKEY_CLASSES_ROOT` on Windows (CJK-look
 
 These keys usually sort at the end of `HKEY_CLASSES_ROOT`, after `zune`, because their names start with code points above ASCII.
 
+## How they look in Registry Editor
+
+![Garbled key names at the end of HKEY_CLASSES_ROOT in Registry Editor](docs/regedit-garbled-keys.png)
+
+Registry Editor shows these keys at the bottom of `HKEY_CLASSES_ROOT`. The names render as CJK characters, symbols and stray Latin letters. The one with subkeys and the `.2` suffix is `VideoLAN.VLCPlugin.2` (category A); the others are the category B keys listed below.
+
 ## Categories
 
 | Category | Meaning | Example |

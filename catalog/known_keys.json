@@ -27,12 +27,13 @@
         "85C99201", "C80085C99201", "D09685C99201", "504FAEC09201", "8040908885C99201",
         "3D3BC0C2000E0080904963BC9201", "333BC2C2000F00900F018040",
         "E7A3FD55006400880A00", "F8A3FC5500650088702539EC8F02", "F9A3FB55006600804500",
-        "69C5E601"
+        "69C5E601", "0700"
       ],
       "default_values_seen": ["xml_auto_file", "md_auto_file", "dat_auto_file"],
       "handlers_seen": ["Notepad++ (notepad++.exe)", "NBT Studio (NbtStudio.exe)"],
       "hive": "HKCU\\Software\\Classes",
       "evidence": "Each garbled key has the same last-write time, to the microsecond, as the legitimate extension key (.xml, .md, .dat) and its <ext>_auto_file ProgID. They were created in the same 'Open with > Always use this app' operation, with uninitialized memory used as the extension name. Repeated fragments such as 0x0192C985 look like heap address bytes.",
+      "note": "Some names contain only control characters (for example a single U+0007, hex 0700). They sort at the top of HKEY_CLASSES_ROOT instead of after 'zune'.",
       "subkeys": "none; only the (Default) value",
       "reversible": false,
       "attributable": true,

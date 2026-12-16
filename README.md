@@ -2,7 +2,7 @@
 
 A catalog of strange key names found in `HKEY_CLASSES_ROOT` on Windows (CJK-looking text, symbols, control characters), with a **read-only** Python script that classifies them and, where possible, finds the program that created them.
 
-These keys usually sort at the end of `HKEY_CLASSES_ROOT`, after `zune`, because their names start with code points above ASCII.
+These keys usually sort at the end of `HKEY_CLASSES_ROOT`, after `zune`, because their names start with code points above ASCII. A name made only of control characters sorts at the top instead, before every letter.
 
 ## How they look in Registry Editor
 
@@ -28,7 +28,7 @@ The script checks this automatically: for every unreadable key it looks for exte
 
 ## Classified keys
 
-The 11 garbled keys analyzed so far, all in `HKCU\Software\Classes`. Each one has only a `(Default)` value and no subkeys. Non-printable characters are shown as `\uXXXX`.
+The 12 garbled keys analyzed so far, all in `HKCU\Software\Classes`. Each one has only a `(Default)` value and no subkeys. Non-printable characters are shown as `\uXXXX`.
 
 | # | Name as shown | Bytes (UTF-16LE hex) | `(Default)` | Written together with | Handler | Category |
 | ---: | --- | --- | --- | --- | --- | :---: |
@@ -43,6 +43,7 @@ The 11 garbled keys analyzed so far, all in `HKCU\Software\Classes`. Each one ha
 | 9 | `ꏸ嗼攀蠀╰\uEC39ʏ` | `F8A3FC5500650088702539EC8F02` | `md_auto_file` | `.md` | Notepad++ | B |
 | 10 | `ꏹ嗻昀耀E` | `F9A3FB55006600804500` | `md_auto_file` | `.md` | Notepad++ | B |
 | 11 | `앩Ǧ` | `69C5E601` | `dat_auto_file` | `.dat` | NBT Studio | B |
+| 12 | `\u0007` | `0700` | `md_auto_file` | not checked | Notepad++ | B |
 
 Two more keys appear after `zune` but are not garbage:
 

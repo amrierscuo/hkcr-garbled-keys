@@ -284,8 +284,11 @@ def main():
             i += 1
     try:
         start = next(i for i, n in enumerate(names) if n.lower() == "zune") + 1
-        targets = names[start:]
-        how = "chiavi successive a 'zune'"
+        # Names made only of control characters sort before every letter,
+        # so they never appear after 'zune': add any non-printable name too.
+        early = [n for n in names[:start] if re.search(r"[^\x20-\x7E]", n)]
+        targets = early + names[start:]
+        how = "chiavi successive a 'zune' e chiavi con caratteri non stampabili"
     except StopIteration:
         targets = [n for n in names if re.search(r"[^\x20-\x7E]", n)]
         how = "chiavi con caratteri non ASCII ('zune' non trovata)"
